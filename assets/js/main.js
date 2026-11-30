@@ -94,10 +94,10 @@
 	css.textContent =
 		'.xmas-hat{position:absolute;pointer-events:none;z-index:3;filter:drop-shadow(0 2px 2px rgba(0,0,0,.45))}' +
 		'#logo{position:relative}' +
-		'#logo .xmas-hat{left:30px;top:-17px;width:46px;height:40px;transform:rotate(22deg)}' +
+		'#logo .xmas-hat{left:36px;top:-26px;width:46px;height:40px;transform:rotate(28deg)}' +
 		'#titleBar .xmas-wrap{position:relative;display:inline-block;line-height:0;vertical-align:middle}' +
 		'#titleBar .xmas-wrap img{vertical-align:middle}' +
-		'#titleBar .xmas-hat{width:56%;height:auto;left:46%;top:-6%;transform:rotate(24deg)}' +
+		'#titleBar .xmas-hat{width:46%;height:auto;left:58%;top:-8%;transform:rotate(36deg)}' +
 		'#header-wrapper-home .xmas-tree{position:absolute;left:43.5%;top:91%;width:1.8%;' +
 		'transform:translate(-50%,-100%);pointer-events:none;z-index:2;filter:drop-shadow(0 0 3px rgba(255,214,120,.35))}' +
 		'#header-wrapper-home .xmas-tree svg{display:block;width:100%;height:auto}' +
