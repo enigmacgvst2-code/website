@@ -196,7 +196,7 @@ T = {
     cutout=('J0542-2125_cutout.png', 'HST/F160W cutout with images A, B and C marked.'),
     # Sum of Gaussians of three estimators (~/VST/gaussian_marginalization.py; plot td_combination.png, 30 Nov 2026)
     combo=dict(label='All three estimators', delay=('A-B','+20.3','0.4'),
-               ests=[('PyCS3','+20.6','0.5'),('Estimator 2','+20.3','0.3'),('Estimator 3','+20.2','0.4')]),
+               ests=[('PyCS3','+20.6','0.5'),('Cuevas-Tello','+20.3','0.3'),('Leon-Amaya','+20.2','0.4')]),
     sols=[dict(delays=[('A-B','+20.6','0.5')],
                plots={'delays':'marginalisation_spline_sigma_0.50.png','curves':'plot_ab.png','combo':'td_combination.png'})]),
  'J0722-3901': dict(badge='P3 Monitoring', images='Four lensed images (A, B, C, D)',
