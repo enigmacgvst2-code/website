@@ -1,7 +1,7 @@
 <!DOCTYPE HTML>
 <html>
     <head>
-        <title>(VST)² - Time Delays (J0123-0455)</title>
+        <title>(VST)&#178; - Time Delays (J0123-0455)</title>
     <!-- head-meta:start -->
     <meta name="description" content="Time-delay measurements for the lensed quasar J0123-0455 from VST monitoring. (VST)²: Variable Source Time delays with the VST" />
     <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png" />
@@ -155,9 +155,6 @@
             .err.asym { display: inline-flex; flex-direction: column; vertical-align: middle; line-height: 1.05; font-size: 0.8rem !important; }
             .err.asym sup, .err.asym sub { position: static; font-size: inherit; vertical-align: baseline; }
             .solution .value.na { font-size: 1rem; font-weight: 400; color: #94a3b8; }
-            .td-card.soon { text-align: center; padding: 56px 24px; border-style: dashed; }
-            .soon-title { font-size: 1.15rem; font-weight: 700; color: #0f172a; margin: 0 0 6px; }
-            .soon-text { color: #64748b; margin: 0; }
         </style>
     </head>
     <body class="homepage is-preload">
@@ -256,12 +253,56 @@
 
                             <section class="td-page">
                                 <header class="td-header">
-                                    <span class="badge">Time delays</span>
+                                    <span class="badge">P4-P5 Monitoring</span>
                                     <h3>Time Delay Results for J0123-0455</h3>
+                                    <p class="subtitle">Two lensed images (A, B) &middot; PyCS3</p>
                                 </header>
-                                <div class="td-card soon">
-                                    <p class="soon-title">Time delay not available yet</p>
-                                    <p class="soon-text">Results for J0123-0455 will appear here once available.</p>
+
+                                <div class="td-summary">
+                                    <div class="td-card">
+                                        <h4>Lensed images</h4>
+                                        <figure class="td-cutout">
+                                            <img src="images/J0123-0455_VST/J0123-0455_cutout.png" alt="Image of J0123-0455" loading="lazy" data-zoom>
+                                            <figcaption>HST/F814W cutout with images A and B marked.</figcaption>
+                                        </figure>
+                                    </div>
+
+                                    <div class="td-card td-delays">
+                                        <h4>Combined time delays</h4>
+                                        <!-- Values: black "combined" row of the delay plot (tau = 0.50). Update when the analysis is re-run. -->
+                                        <div class="delay-list">
+                                                <div class="delay-row">
+                                                    <span class="pair">A<span>&ndash;</span>B</span>
+                                                    <span class="value">&minus;73.7<span class="err">&plusmn; 9.5</span><span class="unit">days</span></span>
+                                                </div>
+                                        </div>
+                                        <p class="td-note">Combined estimate (&tau; = 0.50) over all PyCS3 spline configurations.</p>
+                                    </div>
+                                </div>
+
+                                <div class="td-card">
+                                    <div class="viewer-head">
+                                        <div class="tab-bar" role="tablist" aria-label="Time delay plots">
+                                            <button role="tab" data-view="delays" aria-selected="true">Time-delay estimates</button>
+                                            <button role="tab" data-view="curves" aria-selected="false" tabindex="-1">Matched light curves</button>
+                                        </div>
+                                    </div>
+                                    <figure class="tab-panel" data-sol="1" data-view="delays" role="tabpanel">
+                                        <img src="images/J0123-0455_VST/marginalisation_spline_sigma_0.50.png" alt="Time-delay estimates for J0123-0455" loading="lazy" data-zoom onerror="this.parentNode.classList.add('missing')">
+                                        <div class="plot-missing">Plot not available yet</div>
+                                        <figcaption>
+                                            <span><strong>Figure 1:</strong> Time delay measurements for each PyCS3 configuration; black is the combined estimate.</span>
+                                            <a class="fullres" href="images/J0123-0455_VST/marginalisation_spline_sigma_0.50.png" target="_blank">Full resolution &#8599;</a>
+                                        </figcaption>
+                                    </figure>
+                                    <figure class="tab-panel" data-sol="1" data-view="curves" role="tabpanel" hidden>
+                                        <img src="images/J0123-0455_VST/multi_plot.png" alt="Matched light curves for J0123-0455" loading="lazy" data-zoom onerror="this.parentNode.classList.add('missing')">
+                                        <div class="plot-missing">Plot not available yet</div>
+                                        <figcaption>
+                                            <span><strong>Figure 2:</strong> Light curves shifted by the combined time delay.</span>
+                                            <a class="fullres" href="images/J0123-0455_VST/multi_plot.png" target="_blank">Full resolution &#8599;</a>
+                                        </figcaption>
+                                    </figure>
                                 </div>
                             </section>
 
@@ -303,5 +344,68 @@
         <script src="assets/js/main.js"></script>
 
     
-        </body>
+        
+        <div class="lightbox" id="lightbox" aria-hidden="true">
+            <button class="close" aria-label="Close">&times;</button>
+            <img alt="">
+        </div>
+        <script>
+            (function () {
+                var panels = Array.prototype.slice.call(document.querySelectorAll('.tab-panel'));
+                var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab-bar [role="tab"]'));
+                var solBtns = Array.prototype.slice.call(document.querySelectorAll('.solution[data-sol], .segmented [data-sol]'));
+                var state = { sol: panels.length ? panels[0].dataset.sol : '1', view: 'delays' };
+
+                function has(sol, view) {
+                    return panels.some(function (p) { return p.dataset.sol === sol && p.dataset.view === view; });
+                }
+                function render() {
+                    if (!has(state.sol, state.view)) {
+                        var t = tabs.filter(function (t) { return has(state.sol, t.dataset.view); })[0];
+                        if (t) state.view = t.dataset.view;
+                    }
+                    tabs.forEach(function (t) {
+                        var on = t.dataset.view === state.view;
+                        t.disabled = !has(state.sol, t.dataset.view);
+                        t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1;
+                    });
+                    solBtns.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.sol === state.sol); });
+                    panels.forEach(function (p) { p.hidden = !(p.dataset.sol === state.sol && p.dataset.view === state.view); });
+                }
+
+                tabs.forEach(function (t, i) {
+                    t.addEventListener('click', function () { state.view = t.dataset.view; render(); });
+                    t.addEventListener('keydown', function (e) {
+                        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+                            var n = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+                            if (!n.disabled) { state.view = n.dataset.view; render(); n.focus(); }
+                        }
+                    });
+                });
+                solBtns.forEach(function (b) {
+                    b.addEventListener('click', function (e) {
+                        if (e.target.closest('a')) return;   // let links inside a card work
+                        state.sol = b.dataset.sol; render();
+                    });
+                    b.addEventListener('keydown', function (e) {
+                        if ((e.key === 'Enter' || e.key === ' ') && b.classList.contains('solution')) { e.preventDefault(); state.sol = b.dataset.sol; render(); }
+                    });
+                });
+                render();
+
+                // Click-to-enlarge
+                var box = document.getElementById('lightbox'), big = box.querySelector('img');
+                document.querySelectorAll('img[data-zoom]').forEach(function (img) {
+                    img.addEventListener('click', function () {
+                        big.src = img.src; big.alt = img.alt;
+                        box.classList.add('open'); box.setAttribute('aria-hidden', 'false');
+                    });
+                });
+                function close() { box.classList.remove('open'); box.setAttribute('aria-hidden', 'true'); }
+                box.addEventListener('click', close);
+                document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+            })();
+        </script>
+
+    </body>
 </html>

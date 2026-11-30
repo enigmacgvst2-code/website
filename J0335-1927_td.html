@@ -1,7 +1,7 @@
 <!DOCTYPE HTML>
 <html>
     <head>
-        <title>(VST)² - Time Delays (J0335-1927)</title>
+        <title>(VST)&#178; - Time Delays (J0335-1927)</title>
     <!-- head-meta:start -->
     <meta name="description" content="Time-delay measurements for the lensed quasar J0335-1927 from VST monitoring. (VST)²: Variable Source Time delays with the VST" />
     <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png" />
@@ -255,7 +255,7 @@
                                 <header class="td-header">
                                     <span class="badge">P3-P5 Monitoring</span>
                                     <h3>Time Delay Results for J0335-1927</h3>
-                                    <p class="subtitle">Three lensed images (A, B, C) &middot; PyCS3</p>
+                                    <p class="subtitle">Three lensed images (A, B, C) &middot; PyCS3 &middot; two possible solutions</p>
                                 </header>
 
                                 <div class="td-summary">
@@ -270,21 +270,41 @@
                                     <div class="td-card td-delays">
                                         <h4>Combined time delays</h4>
                                         <!-- Values: black "combined" row of the delay plot (tau = 0.50). Update when the analysis is re-run. -->
-                                        <div class="delay-list">
-                                                <div class="delay-row">
+                                        <div class="solution-list">
+                                            <div class="solution" role="button" tabindex="0" data-sol="1" aria-pressed="true">
+                                                <span class="sol-name">Solution 1</span>
+                                                <span class="sol-sub">A&ndash;B &asymp; &minus;400 days</span>
+                                                <span class="sol-row">
                                                     <span class="pair">A<span>&ndash;</span>B</span>
-                                                    <span class="value">&minus;210.9<span class="err">&plusmn; 19.8</span><span class="unit">days</span></span>
-                                                </div>
-                                                <div class="delay-row">
+                                                    <span class="value">&minus;411.0<span class="err">&plusmn; 12.8</span><span class="unit">days</span></span>
+                                                </span>
+                                                <span class="sol-row">
                                                     <span class="pair">A<span>&ndash;</span>C</span>
-                                                    <span class="value">+267.9<span class="err">&plusmn; 17.5</span><span class="unit">days</span></span>
-                                                </div>
-                                                <div class="delay-row">
+                                                    <span class="value">+260.4<span class="err">&plusmn; 13.1</span><span class="unit">days</span></span>
+                                                </span>
+                                                <span class="sol-row">
                                                     <span class="pair">B<span>&ndash;</span>C</span>
-                                                    <span class="value">+472.1<span class="err">&plusmn; 20.1</span><span class="unit">days</span></span>
-                                                </div>
+                                                    <span class="value">+672.1<span class="err">&plusmn; 14.7</span><span class="unit">days</span></span>
+                                                </span>
+                                            </div>
+                                            <div class="solution" role="button" tabindex="0" data-sol="2" aria-pressed="false">
+                                                <span class="sol-name">Solution 2</span>
+                                                <span class="sol-sub">A&ndash;B &asymp; &minus;200 days</span>
+                                                <span class="sol-row">
+                                                    <span class="pair">A<span>&ndash;</span>B</span>
+                                                    <span class="value">&minus;204.0<span class="err asym"><sup>+16.9</sup><sub>&minus;16.3</sub></span><span class="unit">days</span></span>
+                                                </span>
+                                                <span class="sol-row">
+                                                    <span class="pair">A<span>&ndash;</span>C</span>
+                                                    <span class="value">+263.6<span class="err asym"><sup>+15.5</sup><sub>&minus;14.3</sub></span><span class="unit">days</span></span>
+                                                </span>
+                                                <span class="sol-row">
+                                                    <span class="pair">B<span>&ndash;</span>C</span>
+                                                    <span class="value">+468.5<span class="err asym"><sup>+16.5</sup><sub>&minus;15.1</sub></span><span class="unit">days</span></span>
+                                                </span>
+                                            </div>
                                         </div>
-                                        <p class="td-note">Combined estimate (&tau; = 0.50) over all PyCS3 spline configurations.</p>
+                                        <p class="td-note">Combined estimate (&tau; = 0.50) over all PyCS3 spline configurations. Select one to show its plots below.</p>
                                     </div>
                                 </div>
 
@@ -294,20 +314,40 @@
                                             <button role="tab" data-view="delays" aria-selected="true">Time-delay estimates</button>
                                             <button role="tab" data-view="curves" aria-selected="false" tabindex="-1">Matched light curves</button>
                                         </div>
+                                        <div class="segmented" role="group" aria-label="Solution">
+                                            <button data-sol="1" aria-pressed="true">Solution 1</button>
+                                            <button data-sol="2" aria-pressed="false">Solution 2</button>
+                                        </div>
                                     </div>
                                     <figure class="tab-panel" data-sol="1" data-view="delays" role="tabpanel">
-                                        <img src="images/J0335-1927_VST/marginalisation_spline_sigma_0.50.png" alt="Time-delay estimates for J0335-1927" loading="lazy" data-zoom onerror="this.parentNode.classList.add('missing')">
+                                        <img src="images/J0335-1927_VST/marginalisation_spline_sigma_0.50_-400.png" alt="Time-delay estimates for J0335-1927 (Solution 1)" loading="lazy" data-zoom onerror="this.parentNode.classList.add('missing')">
                                         <div class="plot-missing">Plot not available yet</div>
                                         <figcaption>
-                                            <span><strong>Figure 1:</strong> Time delay measurements for each PyCS3 configuration; black is the combined estimate.</span>
-                                            <a class="fullres" href="images/J0335-1927_VST/marginalisation_spline_sigma_0.50.png" target="_blank">Full resolution &#8599;</a>
+                                            <span><strong>Figure 1:</strong> Time delay measurements for each PyCS3 configuration (Solution 1); black is the combined estimate.</span>
+                                            <a class="fullres" href="images/J0335-1927_VST/marginalisation_spline_sigma_0.50_-400.png" target="_blank">Full resolution &#8599;</a>
                                         </figcaption>
                                     </figure>
                                     <figure class="tab-panel" data-sol="1" data-view="curves" role="tabpanel" hidden>
-                                        <img src="images/J0335-1927_VST/multi_plot_combinations.png" alt="Matched light curves for J0335-1927" loading="lazy" data-zoom onerror="this.parentNode.classList.add('missing')">
+                                        <img src="images/J0335-1927_VST/multi_plot_-400.png" alt="Matched light curves for J0335-1927 (Solution 1)" loading="lazy" data-zoom onerror="this.parentNode.classList.add('missing')">
                                         <div class="plot-missing">Plot not available yet</div>
                                         <figcaption>
-                                            <span><strong>Figure 2:</strong> Light curves shifted by the combined time delays.</span>
+                                            <span><strong>Figure 2:</strong> Light curves shifted by the combined time delays (Solution 1).</span>
+                                            <a class="fullres" href="images/J0335-1927_VST/multi_plot_-400.png" target="_blank">Full resolution &#8599;</a>
+                                        </figcaption>
+                                    </figure>
+                                    <figure class="tab-panel" data-sol="2" data-view="delays" role="tabpanel" hidden>
+                                        <img src="images/J0335-1927_VST/marginalisation_spline_sigma_0.50_-200.png" alt="Time-delay estimates for J0335-1927 (Solution 2)" loading="lazy" data-zoom onerror="this.parentNode.classList.add('missing')">
+                                        <div class="plot-missing">Plot not available yet</div>
+                                        <figcaption>
+                                            <span><strong>Figure 3:</strong> Time delay measurements for each PyCS3 configuration (Solution 2); black is the combined estimate.</span>
+                                            <a class="fullres" href="images/J0335-1927_VST/marginalisation_spline_sigma_0.50_-200.png" target="_blank">Full resolution &#8599;</a>
+                                        </figcaption>
+                                    </figure>
+                                    <figure class="tab-panel" data-sol="2" data-view="curves" role="tabpanel" hidden>
+                                        <img src="images/J0335-1927_VST/multi_plot_combinations.png" alt="Matched light curves for J0335-1927 (Solution 2)" loading="lazy" data-zoom onerror="this.parentNode.classList.add('missing')">
+                                        <div class="plot-missing">Plot not available yet</div>
+                                        <figcaption>
+                                            <span><strong>Figure 4:</strong> Light curves shifted by the combined time delays (Solution 2).</span>
                                             <a class="fullres" href="images/J0335-1927_VST/multi_plot_combinations.png" target="_blank">Full resolution &#8599;</a>
                                         </figcaption>
                                     </figure>

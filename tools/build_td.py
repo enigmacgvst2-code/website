@@ -56,6 +56,13 @@ STYLE = r'''<style>
             .delay-row .value .err { font-size: 1rem; font-weight: 400; color: #64748b; margin-left: 4px; }
             .delay-row .value .unit { font-size: 0.9rem; font-weight: 400; color: #64748b; margin-left: 4px; }
             .td-note { font-size: 0.85rem; color: #64748b; margin: 16px 0 0; line-height: 1.5; }
+            .delay-row .pair small { display: block; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: #64748b; margin-top: 3px; white-space: normal; }
+            .est-list { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-top: 4px; }
+            .est-list .est-label { font-size: 0.8rem; color: #64748b; margin-right: 2px; }
+            .est-chip { font-size: 0.8rem; color: #64748b; background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 3px 10px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+            .td-summary > .td-card { min-width: 0; }
+            .delay-row { flex-wrap: wrap; }
+            .est-chip b { color: #0f172a; font-weight: 600; }
 
             /* Tabbed figure viewer */
             .tab-bar { display: flex; gap: 6px; border-bottom: 1px solid #e2e8f0; margin: -4px 0 20px; flex-wrap: wrap; }
@@ -173,8 +180,12 @@ def pair(p):
 T = {
  'J0335-1927': dict(badge='P3-P5 Monitoring', images='Three lensed images (A, B, C)',
     cutout=('J0335-1927_cutout.png', 'HST/F625W cutout with images A, B and C marked.'),
-    sols=[dict(delays=[('A-B','-210.9','19.8'),('A-C','+267.9','17.5'),('B-C','+472.1','20.1')],
-               plots={'delays':'marginalisation_spline_sigma_0.50.png','curves':'multi_plot_combinations.png'})]),
+    sols=[dict(name='Solution 1', sub='A&ndash;B &asymp; &minus;400 days',
+               delays=[('A-B','-411.0','12.8'),('A-C','+260.4','13.1'),('B-C','+672.1','14.7')],
+               plots={'delays':'marginalisation_spline_sigma_0.50_-400.png','curves':'multi_plot_-400.png'}),
+          dict(name='Solution 2', sub='A&ndash;B &asymp; &minus;200 days',
+               delays=[('A-B','-204.0','16.9/16.3'),('A-C','+263.6','15.5/14.3'),('B-C','+468.5','16.5/15.1')],
+               plots={'delays':'marginalisation_spline_sigma_0.50_-200.png','curves':'multi_plot_combinations.png'})]),
  'J0501-0733': dict(badge='P3 Monitoring', images='Two lensed images (A, B)',
     cutout=('J0501-0733_cutout.png', 'HST/F814W cutout with images A and B marked.'),
     sols=[dict(name='Solution 1', delays=[('A-B','-104.2','12.7')],
@@ -183,8 +194,11 @@ T = {
                plots={'delays':'marginalisation_spline_sigma_0.50_2.png','curves':'J0501_match_td2.png'})]),
  'J0542-2125': dict(badge='P3-P4 Monitoring', images='Three lensed images (A, B, C) &middot; delay measured between A and B',
     cutout=('J0542-2125_cutout.png', 'HST/F160W cutout with images A, B and C marked.'),
+    # Sum of Gaussians of three estimators (~/VST/gaussian_marginalization.py; plot td_combination.png, 30 Nov 2026)
+    combo=dict(label='All three estimators', delay=('A-B','+20.3','0.4'),
+               ests=[('PyCS3','+20.6','0.5'),('Estimator 2','+20.3','0.3'),('Estimator 3','+20.2','0.4')]),
     sols=[dict(delays=[('A-B','+20.6','0.5')],
-               plots={'delays':'marginalisation_spline_sigma_0.50.png','curves':'plot_ab.png'})]),
+               plots={'delays':'marginalisation_spline_sigma_0.50.png','curves':'plot_ab.png','combo':'td_combination.png'})]),
  'J0722-3901': dict(badge='P3 Monitoring', images='Four lensed images (A, B, C, D)',
     cutout=('J0722-3901_cutout.png', 'HST/F160W cutout with images A, B, C and D marked.'),
     note='B and C are measured together as a single light curve (BC).',
@@ -205,11 +219,15 @@ T = {
                plots={'delays':'marginalisation_spline_sigma_0.50.png','curves':'multi_plot_combinations.png'})]),
  'J2329-1258': dict(badge='P4-P5 Monitoring', images='Two lensed images (A, B)',
     cutout=('J2329-1258_cutout.png', 'HST/F814W cutout with images A and B marked.'),
-    sols=[dict(delays=[('A-B','-41.5','3.0')],
+    sols=[dict(delays=[('A-B','-42.5','2.9')],
+               plots={'delays':'marginalisation_spline_sigma_0.50.png','curves':'multi_plot.png'})]),
+ 'J0123-0455': dict(badge='P4-P5 Monitoring', images='Two lensed images (A, B)',
+    cutout=('J0123-0455_cutout.png', 'HST/F814W cutout with images A and B marked.'),
+    sols=[dict(delays=[('A-B','-73.7','9.5')],
                plots={'delays':'marginalisation_spline_sigma_0.50.png','curves':'multi_plot.png'})]),
 }
 
-VIEWS = [('delays', 'Time-delay estimates'), ('curves', 'Matched light curves')]
+VIEWS = [('delays', 'Time-delay estimates'), ('curves', 'Matched light curves'), ('combo', 'Estimator combination')]
 
 def build_section(name, c):
     IMG = f'images/{name}_VST/'
@@ -219,7 +237,7 @@ def build_section(name, c):
                                 <header class="td-header">
                                     <span class="badge">{c['badge']}</span>
                                     <h3>Time Delay Results for {name}</h3>
-                                    <p class="subtitle">{c['images']} &middot; PyCS3{' &middot; two possible solutions' if name=='J0501-0733' else ''}</p>
+                                    <p class="subtitle">{c['images']} &middot; PyCS3{' &middot; two possible solutions' if name in ('J0501-0733', 'J0335-1927') else ''}</p>
                                 </header>
 
                                 <div class="td-summary">
@@ -264,19 +282,39 @@ def build_section(name, c):
         tail = ' Select one to show its plots below.' if multi else ''
     else:
         out.append('\n                                        <div class="delay-list">')
-        out.append(rows(c['sols'][0], 'delay-row').replace('<span class="delay-row">', '<div class="delay-row">').replace('</span>\n                                                </span>', '</span>\n                                                </div>'))
+        def divrows(sol, tag=None):
+            h = rows(sol, 'delay-row').replace('<span class="delay-row">', '<div class="delay-row">').replace('</span>\n                                                </span>', '</span>\n                                                </div>')
+            if tag:
+                h = h.replace('</span>\n                                                    <span class="value', f'<small>{tag}</small></span>\n                                                    <span class="value')
+            return h
+        cb = c.get('combo')
+        out.append(divrows(c['sols'][0], 'PyCS3' if cb else None))
+        if cb:
+            out.append(divrows(dict(delays=[cb['delay']]), cb['label']))
+            chips = ''.join(f'\n                                                <span class="est-chip">{n}: <b>{fmt(v)} &plusmn; {e}</b></span>' for n, v, e in cb['ests'])
+            out.append(f'''
+                                            <div class="est-list">
+                                                <span class="est-label">Estimators (days):</span>{chips}
+                                            </div>''')
         out.append('\n                                        </div>')
         tail = ''
     note = (' ' + c['note']) if c.get('note') else ''
+    if c.get('combo'):
+        note_main = ('PyCS3: combined estimate (&tau; = 0.50) over all PyCS3 spline configurations. '
+                     f"{c['combo']['label']}: sum of Gaussians of the {['', 'one', 'two', 'three', 'four', 'five'][len(c['combo']['ests'])]} estimators (equal weights), "
+                     'median with 16&ndash;84% interval.')
+    else:
+        note_main = 'Combined estimate (&tau; = 0.50) over all PyCS3 spline configurations.'
     out.append(f'''
-                                        <p class="td-note">Combined estimate (&tau; = 0.50) over all PyCS3 spline configurations.{note}{tail}</p>
+                                        <p class="td-note">{note_main}{note}{tail}</p>
                                     </div>
                                 </div>
 
                                 <div class="td-card">
                                     <div class="viewer-head">
                                         <div class="tab-bar" role="tablist" aria-label="Time delay plots">''')
-    for k, (v, label) in enumerate(VIEWS):
+    views = [(v, l) for v, l in VIEWS if any(v in s['plots'] for s in c['sols'])]
+    for k, (v, label) in enumerate(views):
         out.append(f'''
                                             <button role="tab" data-view="{v}" aria-selected="{'true' if k==0 else 'false'}"{'' if k==0 else ' tabindex="-1"'}>{label}</button>''')
     out.append('\n                                        </div>')
@@ -295,6 +333,8 @@ def build_section(name, c):
             which = f" ({s['name']})" if multi else ''
             if v == 'delays':
                 cap = f'Time delay measurements for each PyCS3 configuration{which}; black is the combined estimate.'
+            elif v == 'combo':
+                cap = f'Gaussian marginalization of the time-delay estimators{which}: the black curve is their sum; blue is the median with the 16&ndash;84% interval.'
             else:
                 cap = f'Light curves shifted by the combined time delay{"s" if len(s["delays"])>1 else ""}{which}.'
             hidden = '' if fig == 1 else ' hidden'
