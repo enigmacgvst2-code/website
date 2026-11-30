@@ -88,6 +88,7 @@
 	if (/[?&]xmas=1/.test(q)) on = true;
 	if (/[?&]xmas=0/.test(q)) on = false;
 	if (!on || document.getElementById('xmas-style')) return;
+	document.documentElement.classList.add('xmas-on');   // used by page CSS (e.g. garland on the TD Summary)
 
 	var css = document.createElement('style');
 	css.id = 'xmas-style';
