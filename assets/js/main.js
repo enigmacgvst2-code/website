@@ -80,7 +80,7 @@
 		'<b style="color:#82e682">r</b> VST/OmegaCAM</span><br>Image: M. Annunziatella</p>');
 })();
 
-// Christmas: Santa hat on the logo + tiny tree on the Home banner (Nov 2026; snow removed 27 Nov).
+// Christmas: Santa hat on the logo + tiny tree on the Home banner (Nov 2026; snow removed 27 Nov; phone support 30 Nov).
 // Shows only 27 Nov – 6 Jan. Preview any day with ?xmas=1, hide with ?xmas=0.
 (function () {
 	var q = location.search, d = new Date(), m = d.getMonth();
@@ -92,30 +92,43 @@
 	var css = document.createElement('style');
 	css.id = 'xmas-style';
 	css.textContent =
+		'.xmas-hat{position:absolute;pointer-events:none;z-index:3;filter:drop-shadow(0 2px 2px rgba(0,0,0,.45))}' +
 		'#logo{position:relative}' +
-		'#logo .xmas-hat{position:absolute;left:30px;top:-17px;width:46px;height:40px;' +
-		'transform:rotate(22deg);pointer-events:none;z-index:3;filter:drop-shadow(0 2px 2px rgba(0,0,0,.45))}' +
-		'#header-wrapper-home .xmas-tree{position:absolute;left:43.5%;top:91%;width:1.8%;min-width:22px;' +
+		'#logo .xmas-hat{left:30px;top:-17px;width:46px;height:40px;transform:rotate(22deg)}' +
+		'#titleBar .xmas-wrap{position:relative;display:inline-block;line-height:0;vertical-align:middle}' +
+		'#titleBar .xmas-wrap img{vertical-align:middle}' +
+		'#titleBar .xmas-hat{width:56%;height:auto;left:46%;top:-6%;transform:rotate(24deg)}' +
+		'#header-wrapper-home .xmas-tree{position:absolute;left:43.5%;top:91%;width:1.8%;' +
 		'transform:translate(-50%,-100%);pointer-events:none;z-index:2;filter:drop-shadow(0 0 3px rgba(255,214,120,.35))}' +
 		'#header-wrapper-home .xmas-tree svg{display:block;width:100%;height:auto}' +
 		'@media (prefers-reduced-motion:no-preference){#header-wrapper-home .xmas-tree .tw{animation:xmasTw 2.4s ease-in-out infinite}' +
 		'#header-wrapper-home .xmas-tree .tw2{animation-delay:-1.2s}}' +
-		'@keyframes xmasTw{0%,100%{opacity:1}50%{opacity:.35}}' +
-		'@media screen and (max-width:736px){#header-wrapper-home .xmas-tree{display:none}}';
+		'@keyframes xmasTw{0%,100%{opacity:1}50%{opacity:.35}}';
 	document.head.appendChild(css);
 
-	// Santa hat on the round logo in the header.
+	var HAT = '<svg class="xmas-hat" viewBox="0 0 46 40" aria-hidden="true">' +
+		'<path d="M6 30 C10 14 20 4 32 5 C38 6 42 12 41 20 C38 15 34 13 31 15 C33 20 36 25 38 30 Z" fill="#d62a2a"/>' +
+		'<path d="M31 15 C34 13 38 15 41 20 L38 30 C36 25 33 20 31 15 Z" fill="#a81d1d"/>' +
+		'<rect x="3" y="28" width="38" height="9" rx="4.5" fill="#f6f6f6"/>' +
+		'<circle cx="41" cy="21" r="5" fill="#f6f6f6"/>' +
+		'</svg>';
+
+	// Santa hat on the round logo in the header (desktop) ...
 	var logo = document.getElementById('logo');
-	if (logo && logo.querySelector('img')) {
-		logo.insertAdjacentHTML('afterbegin',
-			'<svg class="xmas-hat" viewBox="0 0 46 40" aria-hidden="true">' +
-			'<path d="M6 30 C10 14 20 4 32 5 C38 6 42 12 41 20 C38 15 34 13 31 15 C33 20 36 25 38 30 Z" fill="#d62a2a"/>' +
-			'<path d="M31 15 C34 13 38 15 41 20 L38 30 C36 25 33 20 31 15 Z" fill="#a81d1d"/>' +
-			'<rect x="3" y="28" width="38" height="9" rx="4.5" fill="#f6f6f6"/>' +
-			'<circle cx="41" cy="21" r="5" fill="#f6f6f6"/>' +
-			'</svg>');
+	if (logo && logo.querySelector('img')) logo.insertAdjacentHTML('afterbegin', HAT);
+	// ... and on the logo in the phone/tablet title bar.
+	var tImg = document.querySelector('#titleBar .title img');
+	if (tImg) {
+		var wrap = document.createElement('span');
+		wrap.className = 'xmas-wrap';
+		tImg.parentNode.insertBefore(wrap, tImg);
+		wrap.appendChild(tImg);
+		wrap.insertAdjacentHTML('beforeend', HAT);
 	}
+
 	// Tiny tree on the rocks of the Home banner, between the VST and Rubin.
+	// Placed in picture pixels (2182x721), so it stays on the same rock when the
+	// banner is cropped on phones (background "cover", centred bottom).
 	var hero = document.getElementById('header-wrapper-home');
 	if (hero) {
 		hero.insertAdjacentHTML('beforeend',
@@ -130,5 +143,18 @@
 			'<circle class="tw tw2" cx="14" cy="14" r="1.2" fill="#6ec3ff"/>' +
 			'<path d="M15 0.5 L16.4 4.3 L20.3 4.3 L17.1 6.6 L18.3 10.4 L15 8.1 L11.7 10.4 L12.9 6.6 L9.7 4.3 L13.6 4.3 Z" fill="#ffd84a"/>' +
 			'</svg></span>');
+		var tree = hero.querySelector('.xmas-tree');
+		var place = function () {
+			var W = hero.clientWidth, H = hero.clientHeight;
+			if (!W || !H) return;
+			var s = Math.max(W / 2182, H / 721);
+			var x0 = (W - 2182 * s) / 2, y0 = H - 721 * s;
+			tree.style.left = (x0 + 949 * s) + 'px';
+			tree.style.top = (y0 + 656 * s) + 'px';
+			tree.style.width = Math.max(39 * s, 16) + 'px';
+		};
+		place();
+		window.addEventListener('resize', place);
+		window.addEventListener('load', place);
 	}
 })();
