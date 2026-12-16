@@ -18,6 +18,7 @@ SECTION_DESC = {
     '_td': 'Time-delay measurements for the lensed quasar {t} from VST monitoring.',
     '_agn': 'VST light curves of AGN in the field of {t}.',
     '_anc': 'Ancillary data for the lensed quasar {t}: discovery paper, spectroscopy and HST/JWST imaging.',
+    '_specz': 'Spectroscopic redshifts in the field of the lensed quasar {t}: FORS2 spectra and MUSE redshifts on the VST color image.',
 }
 FIXED = {
     'index.html': 'VST monitoring of strongly lensed quasars to measure time delays.',
@@ -30,7 +31,7 @@ FIXED = {
 def description(name):
     if name in FIXED:
         return FIXED[name]
-    m = re.match(r'(J\d{4}[+-]\d{4})(_shift_page|_page|_lc|_td|_agn|_anc)\.html$', name)
+    m = re.match(r'(J\d{4}[+-]\d{4})(_shift_page|_page|_lc|_td|_agn|_anc|_specz)\.html$', name)
     return SECTION_DESC[m.group(2)].format(t=m.group(1)) if m else None
 
 def make_icons(site):
