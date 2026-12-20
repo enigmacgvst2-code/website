@@ -34,6 +34,7 @@ COORDS = {  # as shown on the Ancillary pages (deg)
     'J0501-0733': (75.3729, -7.5525),
     'J0542-2125': (85.7392, -21.4261),
     'J0722-3901': (110.6773750, -39.03310),
+    'J1011-0505': (152.86448, -5.09479),   # mean of the VST A-D positions
     'J1029+2623': (157.3026604, 26.3924),
     'J1330+1810': (202.57772, 18.17581),
     'J2107-1611': (316.9685000, -16.19210),
@@ -313,6 +314,8 @@ BANDS = {
  'J0542-2125': [('des', 'g r i z Y'), ('ls', 'g r i z'), ('ps1', 'g r i z y'), ('smss', 'u v g r i z'),
                 ('vhsraw', 'J K<sub>s</sub> &ndash; raw frames (Dec 2018), not in the public releases'), ('gaia', 'G, BP, RP')],
  'J0722-3901': [('delve', 'g r i z'), ('smss', 'v g r i z'), ('vhs', 'J K<sub>s</sub>'), ('gaia', 'G, BP, RP')],
+ 'J1011-0505': [('ls', 'g r i z'), ('ps1', 'g r i z y'), ('smss', 'u v g r i z'), ('atlas', 'u g r i z'),
+                ('vhs', 'Y J H K<sub>s</sub>'), ('gaia', 'G, BP, RP')],   # ATLAS/VHS: ESO tiles covering it (20 Dec 2026)
  'J1029+2623': [('ls', 'g r i z'), ('ps1', 'g r i z y'), ('sdss', 'u g r i z'), ('uhs', 'J H K'), ('gaia', 'G, BP, RP')],
  'J1330+1810': [('ls', 'g r i z'), ('ps1', 'g r i z y'), ('sdss', 'u g r i z'), ('uhs', 'J H K'), ('gaia', 'G, BP, RP')],
  'J2107-1611': [('ls', 'g i, z (partial coverage)'), ('ps1', 'g r i z y'), ('smss', 'u v g r i z'), ('vhs', 'Y J K<sub>s</sub>'), ('gaia', 'G, BP, RP')],

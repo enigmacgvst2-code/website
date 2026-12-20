@@ -12,10 +12,10 @@ import pandas as pd
 PROGRAM_ID = "114.27U3.001"
 clean_id = PROGRAM_ID.lstrip("0")
 
-# The 9 official target coordinate designators for Program 114.27U3.001
+# The 10 official target coordinate designators for Program 114.27U3.001
 VALID_TARGET_PREFIXES = [
     "0501", "0542", "0722", "1029", "2107",
-    "0335", "1330", "0123", "2329"
+    "0335", "1330", "0123", "2329", "1011"
 ]
 
 
@@ -39,11 +39,12 @@ def load_colors():
         "J1330": "#ff9f7a",
         "J0123": "#e4574f",
         "J2329": "#ff7f66",
+        "J1011": "#d12a4e",
     }
 
 
 def is_valid_science_target(target_str):
-    """Rejects placeholders and ensures target matches one of the 9 program science targets."""
+    """Rejects placeholders and ensures target matches one of the program science targets."""
     if not target_str:
         return False
 
@@ -53,7 +54,7 @@ def is_valid_science_target(target_str):
     if any(bad in t_upper for bad in ["PLACEHOLDER", "PLCHLDR", "DUMMY", "TEST", "CALIB", "UNSET"]):
         return False
 
-    # 2. Must match one of the 9 target designators
+    # 2. Must match one of the target designators
     return any(prefix in t_upper for prefix in VALID_TARGET_PREFIXES)
 
 
