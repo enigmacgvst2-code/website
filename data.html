@@ -412,7 +412,9 @@ function vstPeriods(cb) {
 <script>
 vstPeriods(function (P) {
   document.querySelectorAll('.data-table tr[data-target]').forEach(function (tr) {
-    var o = P[tr.dataset.target], b = tr.querySelector('.period-badge'); if (o && b) b.textContent = o.label;
+    var o = P[tr.dataset.target], b = tr.querySelector('.period-badge');
+    if (o && !b) { b = document.createElement('span'); b.className = 'period-badge'; tr.querySelector('.target-badge').after(b); }
+    if (o && b) b.textContent = o.label;
   });
 });
 </script>
