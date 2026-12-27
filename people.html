@@ -145,6 +145,27 @@
             text-decoration: none;
         }
 
+/* dark-mode:start (tools/dark_mode.py) */
+@media screen and (prefers-color-scheme: dark) {
+:root { --primary-accent: #14a7f3; --primary-accent-hover: #1ca7f3; --bg-light: #1d293b; --border-color: #2f3e54; --text-dark: #e6ecf4; --text-muted: #9fb0c5; --badge-bg: #192f3e; --badge-text: #1ca7f3; }
+.footer-heading { color: #ffffff; }
+.footer-subtext { color: #cbd5e1; }
+.people-section { background: #172131; border-radius: var(--radius-md); box-shadow: var(--shadow-subtle); border: 1px solid var(--border-color); }
+.section-pi::before { background-color: #3b82f6; }
+.section-data::before { background-color: #0ea5e9; }
+.section-time::before { background-color: #eab308; }
+.section-transients::before { background-color: #8b5cf6; }
+.section-lensing::before { background-color: #f97316; }
+.section-ancillary::before { background-color: #10b981; }
+.people-section h3 { color: #e6ecf4; border-bottom: 1px solid #253247; }
+.person-card { background: #1d293b; border: 1px solid #2f3e54; border-radius: var(--radius-sm); color: var(--text-dark); }
+.person-card:hover { background: #172131; box-shadow: var(--shadow-card); border-color: #2f3e54; }
+.person-name { color: #cbd5e1; }
+.person-affiliation { color: #9fb0c5; }
+.person-link, .person-link:hover { color: inherit; }
+.status-msg, .tab-bar .tab:hover { color: #e6ecf4 !important; }
+}
+/* dark-mode:end */
     </style> 
 </head> 
 <body class="homepage is-preload"> 

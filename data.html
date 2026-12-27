@@ -182,6 +182,28 @@
             font-weight: 600; 
             display: inline-block; 
         }
+/* dark-mode:start (tools/dark_mode.py) */
+@media screen and (prefers-color-scheme: dark) {
+:root { --primary-accent: #14a7f3; --primary-accent-hover: #1ca7f3; --bg-light: #1d293b; --border-color: #2f3e54; --text-dark: #e6ecf4; --text-muted: #9fb0c5; --badge-bg: #192f3e; --badge-text: #1ca7f3; }
+.footer-heading { color: #ffffff; }
+.footer-subtext { color: #cbd5e1; }
+.data-section { background: #172131; border-radius: var(--radius-md); box-shadow: var(--shadow-subtle); border: 1px solid var(--border-color); }
+.data-section::before { background-color: var(--primary-accent); }
+.data-section h3 { color: #e6ecf4; border-bottom: 1px solid #253247; }
+.data-section p { color: var(--text-dark); }
+.data-section a { color: var(--primary-accent); }
+.data-section a:hover { color: var(--primary-accent-hover); border-bottom-color: var(--primary-accent-hover); }
+.access-box { background-color: #1d293b; border-left: 4px solid #10b981; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
+.access-box h4 { color: #e6ecf4; }
+.table-responsive-wrapper { border-radius: var(--radius-md); border: 1px solid var(--border-color); box-shadow: var(--shadow-card); background: #172131; }
+.data-table th, .data-table td { border-bottom: 1px solid var(--border-color); }
+.data-table th { background-color: var(--primary-navy) !important; color: #ffffff !important; }
+.data-table tr:nth-child(even) { background-color: #1d293b; }
+.data-table tr:hover { background-color: #223045; }
+.target-badge { background: var(--badge-bg); color: var(--badge-text); }
+.status-msg, .tab-bar .tab:hover { color: #e6ecf4 !important; }
+}
+/* dark-mode:end */
     </style> 
 </head> 
 <body class="homepage is-preload"> 
@@ -392,6 +414,12 @@
   .data-table td { font-variant-numeric: tabular-nums; }
   .period-badge { display: inline-block; margin-left: 8px; padding: 1px 8px; border-radius: 10px; background: #eff6ff; color: #2563eb;
     border: 1px solid #dbeafe; font-size: 0.72em; font-weight: 600; vertical-align: 1px; }
+/* dark-mode:start (tools/dark_mode.py) */
+@media screen and (prefers-color-scheme: dark) {
+.data-table .deg { color: #8b9cb3; }
+.period-badge { background: #19293e; color: #799ff3; border: 1px solid #324f76; }
+}
+/* dark-mode:end */
 </style>
 <script>
 /* Monitoring periods from data.json: P3 = up to 30 Sep 2025, P4 = Oct 2025 - Sep 2026, P5 = from Oct 2026 */

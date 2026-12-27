@@ -127,6 +127,25 @@
                 color: #718096;
                 margin-top: 8px;
             }
+/* dark-mode:start (tools/dark_mode.py) */
+@media screen and (prefers-color-scheme: dark) {
+.dataset-card { box-shadow: 0 4px 12px rgba(0,0,0,0.04); border-top: 1px solid #2f3e54; border-right: 1px solid #2f3e54; border-bottom: 1px solid #2f3e54; }
+.dataset-header { border-bottom: 2px solid #253247; }
+.card-purple { border-left: 6px solid #8b5cf6; background: linear-gradient(135deg, rgba(139, 92, 246, 0.05) 0%, #172131 100%); }
+.card-purple .dataset-header h2 { color: #b48ef5; }
+.card-purple .dataset-header { border-bottom-color: rgba(139, 92, 246, 0.2); }
+.card-purple .button { background-color: #8b5cf6 !important; color: #ffffff !important; }
+.card-purple .button:hover { background-color: #7c3aed !important; }
+.card-orange { border-left: 6px solid #f59e0b; background: linear-gradient(135deg, rgba(245, 158, 11, 0.05) 0%, #172131 100%); }
+.card-orange .dataset-header h2 { color: #ec840c; }
+.card-orange .dataset-header { border-bottom-color: rgba(245, 158, 11, 0.2); }
+.card-orange .button { background-color: #f59e0b !important; color: #ffffff !important; }
+.card-orange .button:hover { background-color: #d97706 !important; }
+.meta-item { background: rgba(23, 33, 49, 0.85); border: 1px solid #2f3e54; }
+.meta-label { color: #aebccd; }
+figcaption { color: #9fb0c5; }
+}
+/* dark-mode:end */
         </style>
     </head>
     <body class="homepage is-preload">

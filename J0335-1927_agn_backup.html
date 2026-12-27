@@ -8,6 +8,11 @@
     <style>
       .app-frame { width: 100%; height: 90vh; border: 0; background: #fff; border-radius: 8px; }
       #main-wrapper .wrapper .inner { padding-top: 1.5rem; }
+/* dark-mode:start (tools/dark_mode.py) */
+@media screen and (prefers-color-scheme: dark) {
+.app-frame { background: #172131; }
+}
+/* dark-mode:end */
     </style>
   </head>
   <body class="homepage is-preload">
@@ -133,6 +138,12 @@
         @media (max-width: 800px) {
             .lc-grid.large-collection { grid-template-columns: 1fr; }
         }
+/* dark-mode:start (tools/dark_mode.py) */
+@media screen and (prefers-color-scheme: dark) {
+.lc-card { border: 1px solid #2f3e54; background: #172131; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+.lc-title { color: #cbd5e1; border-bottom: 1px solid #2f3e54; }
+}
+/* dark-mode:end */
     </style>
 
     <div :class="['lc-grid', { 'large-collection': allDatasets.length > 15 }]">

@@ -21,6 +21,35 @@
     .images .row { justify-content: space-between; }
     input[type="number"] { width: 100px; }
     .sticky { position: sticky; top: 12px; }
+/* dark-mode:start (tools/dark_mode.py) */
+@media screen and (prefers-color-scheme: dark) {
+.card { border: 1px solid #2f3e54; background: #1d293b; }
+.small { color: #9fb0c5; }
+.pill { border: 1px solid #2f3e54; background: #172131; }
+.pill.active { background: #19283e; border-color: #9ec1ff; }
+.images { border: 1px solid #2f3e54; background: #172131; }
+.js-plotly-plot .main-svg { background: transparent !important; }
+.js-plotly-plot .cartesianlayer .bg, .js-plotly-plot .bglayer .bg { fill: #131c2a !important; }
+.js-plotly-plot .legend .bg { fill: #172131 !important; fill-opacity: 0.8 !important; }
+.js-plotly-plot .xgrid, .js-plotly-plot .ygrid { stroke: #26344a !important; }
+.js-plotly-plot .zl { stroke: #3a4b64 !important; }
+.js-plotly-plot .xlines-above, .js-plotly-plot .ylines-above, .js-plotly-plot .xtick path, .js-plotly-plot .ytick path,
+.js-plotly-plot path.xtick, .js-plotly-plot path.ytick { stroke: #5b6d86 !important; }
+.js-plotly-plot .xtick text, .js-plotly-plot .ytick text, .js-plotly-plot .g-xtitle text, .js-plotly-plot .g-ytitle text,
+.js-plotly-plot .legendtext, .js-plotly-plot .annotation-text { fill: #aebccd !important; }
+.js-plotly-plot .modebar { background: transparent !important; }
+.js-plotly-plot .modebar-group { background: transparent !important; }
+.js-plotly-plot .modebar-btn .icon path { fill: #8b9cb3 !important; }
+
+:root { color-scheme: dark; }
+body { background: #0e1520; color: #cbd5e1; }
+h1, h2, h3 { color: #e6ecf4; }
+.pill, .gate button { color: #dbe4ef; }
+.pill.active { color: #fff; }
+input[type="number"], input[type="password"] { background: #1d293b; color: #e6ecf4; border: 1px solid #2f3e54; }
+img { border-color: #2f3e54 !important; }
+}
+/* dark-mode:end */
   </style>
 </head>
 <body>

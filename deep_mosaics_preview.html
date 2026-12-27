@@ -182,6 +182,31 @@
             font-weight: 600; 
             display: inline-block; 
         }
+/* dark-mode:start (tools/dark_mode.py) */
+@media screen and (prefers-color-scheme: dark) {
+:root { --primary-accent: #14a7f3; --primary-accent-hover: #1ca7f3; --bg-light: #1d293b; --border-color: #2f3e54; --text-dark: #e6ecf4; --text-muted: #9fb0c5; --badge-bg: #192f3e; --badge-text: #1ca7f3; }
+.footer-heading { color: #ffffff; }
+.footer-subtext { color: #cbd5e1; }
+.data-section { background: #172131; border-radius: var(--radius-md); box-shadow: var(--shadow-subtle); border: 1px solid var(--border-color); }
+.data-section::before { background-color: var(--primary-accent); }
+.data-section h3 { color: #e6ecf4; border-bottom: 1px solid #253247; }
+.data-section p { color: var(--text-dark); }
+.data-section a { color: var(--primary-accent); }
+.data-section a:hover { color: var(--primary-accent-hover); border-bottom-color: var(--primary-accent-hover); }
+.access-box { background-color: #1d293b; border-left: 4px solid #10b981; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
+.access-box h4 { color: #e6ecf4; }
+.table-responsive-wrapper { border-radius: var(--radius-md); border: 1px solid var(--border-color); box-shadow: var(--shadow-card); background: #172131; }
+.data-table th, .data-table td { border-bottom: 1px solid var(--border-color); }
+.data-table th { background-color: var(--primary-navy) !important; color: #ffffff !important; }
+.data-table tr:nth-child(even) { background-color: #1d293b; }
+.data-table tr:hover { background-color: #223045; }
+.target-badge { background: var(--badge-bg); color: var(--badge-text); }
+.status-msg, .tab-bar .tab:hover { color: #e6ecf4 !important; }
+
+html .dm-head .target-badge, html .stk-tile .v { color: var(--tc) !important; }
+html .stk-tile .v.pend { color: #8b9cb3 !important; }
+}
+/* dark-mode:end */
     </style> 
 </head> 
 <body class="homepage is-preload"> 
@@ -326,6 +351,40 @@
 .dm-dim { color:#94a3b8; }
 @media (max-width: 900px) { .dm-body { grid-template-columns:1fr; } }
 @media (max-width: 480px) { .dm-card { padding:14px 12px; } .dm-link { margin-left:0; width:100%; } }
+/* dark-mode:start (tools/dark_mode.py) */
+@media screen and (prefers-color-scheme: dark) {
+.dm-intro { color: #aebccd; }
+.dm-jump a { border: 1px solid #2f3e54; color: #cbd5e1; background: #172131; }
+.dm-jump a { border-left: 5px solid var(--tc); }
+.dm-jump a:hover { border-color: var(--tc); color: #e6ecf4; background: color-mix(in srgb, var(--tc) 18%, #172131); }
+.dm-card { border: 1px solid #2f3e54; border-left: 8px solid var(--tc); background: linear-gradient(135deg, color-mix(in srgb, var(--tc) 16%, #172131) 0%, #172131 60%); }
+.dm-empty { background: #1d293b; }
+.dm-none { color: #8b9cb3; }
+.dm-head { border-bottom: 1px solid color-mix(in srgb, var(--tc) 55%, #253247); }
+.dm-head .target-badge { background: color-mix(in srgb, var(--tc) 30%, #172131) !important; color: var(--tcd) !important; }
+.period-badge { background: #19293e; color: #799ff3; border: 1px solid #324f76; }
+.dm-band { border: 1px solid #15803d; color: #cbd5e1; }
+.dm-band b { background: #15803d; color: #fff; }
+.dm-link { color: #1ca7f3; }
+.dm-frame { background: #000; }
+.dm-lens { border: 2px solid var(--tc); }
+.dm-sq { border: 1px dashed #253247; }
+.dm-scale { background: #172131; }
+.dm-scale span { color: #fff; }
+.dm-imgs figcaption { color: #9fb0c5; }
+.stk-tile { border: 1px solid color-mix(in srgb, var(--tc) 50%, #253247); background: #172131; }
+.stk-tile.key { border: 2px solid var(--tc); background: color-mix(in srgb, var(--tc) 14%, #172131); }
+.stk-tile .v { color: #2cb662; }
+.stk-tile .v { color: var(--tcd); }
+.stk-tile .v small { color: #9fb0c5; }
+.stk-tile .v.pend { color: #8b9cb3; }
+.stk-tile .sub { color: #8b9cb3; }
+.stk-tile .l { color: #9fb0c5; }
+.dm-meta dt { color: #aebccd; }
+.dm-meta dd { color: #cbd5e1; }
+.dm-dim { color: #8b9cb3; }
+}
+/* dark-mode:end */
 </style>
 <p class="dm-intro">Deep r-band stacks of all VST/OmegaCAM monitoring epochs, one per field. Images north up, east left; click to enlarge.</p>
 <div class="dm-jump"><a href="#J0501-0733" style="--tc:#c8a6f5;--tcd:#451683">J0501-0733</a><a href="#J0542-2125" style="--tc:#88bef7;--tcd:#104b89">J0542-2125</a><a href="#J0722-3901" style="--tc:#88f7dd;--tcd:#10896c">J0722-3901</a><a href="#J1029+2623" style="--tc:#88f78e;--tcd:#108917">J1029+2623</a><a href="#J2107-1611" style="--tc:#f5f1a6;--tcd:#837e16">J2107-1611</a><a href="#J0335-1927" style="--tc:#ffc185;--tcd:#914b08">J0335-1927</a><a href="#J1330+1810" style="--tc:#ff9f7a;--tcd:#912e08">J1330+1810</a><a href="#J2329-1258" style="--tc:#ff7f66;--tcd:#911e08">J2329-1258</a><a href="#J0123-0455" style="--tc:#e4574f;--tcd:#7f1f1a">J0123-0455</a></div>

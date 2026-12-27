@@ -127,6 +127,40 @@
                 color: #718096;
                 margin-top: 8px;
             }
+            /* anc-color-css:start */
+            .card-spectrum {
+                border-left: 6px solid transparent;
+                background: linear-gradient(to bottom, #7c3aed, #2563eb, #10b981, #f59e0b, #dc2626) border-box left top / 6px 100% no-repeat,
+                            linear-gradient(135deg, rgba(71, 85, 105, 0.05) 0%, #ffffff 100%) padding-box;
+            }
+            .card-spectrum .dataset-header h2 { color: #334155; }
+            .card-spectrum .dataset-header { border-bottom-color: rgba(71, 85, 105, 0.2); }
+            .sky-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; margin: 10px 0 18px 0; }
+            @media (max-width: 768px) { .sky-pair { grid-template-columns: 1fr; } }
+            .sky-trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin: 10px 0 18px 0; }
+            @media (max-width: 900px) { .sky-trio { grid-template-columns: 1fr 1fr; } }
+            @media (max-width: 600px) { .sky-trio { grid-template-columns: 1fr; } }
+            .sky-fig { margin: 0; }
+            .sky-zoom { display: block; border: none; cursor: zoom-in; }
+            .sky-frame { position: relative; display: block; line-height: 0; border-radius: 6px; overflow: hidden; background: #000; }
+            .sky-frame img { display: block; width: 100%; height: auto; border-radius: 0 !important; }
+            .sky-scale { position: absolute; left: 4%; bottom: 5%; height: 2px; background: #fff; }
+            .sky-scale span { position: absolute; left: 0; right: 0; bottom: 6px; text-align: center; color: #fff;
+                font-size: 12px; line-height: 1; font-weight: 600; text-shadow: 0 0 3px #000; white-space: nowrap; }
+            .sky-compass { position: absolute; right: 3%; bottom: 3%; width: 44px; height: 44px; overflow: visible; }
+            .sky-compass text { fill: #fff; font-size: 10px; font-weight: 700; font-family: sans-serif; }
+            .sky-box { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+                border: 1px dashed rgba(255, 255, 255, 0.8); }
+            .sky-light { position: fixed; inset: 0; z-index: 10000; background: rgba(0, 0, 0, 0.9);
+                display: flex; align-items: center; justify-content: center; cursor: zoom-out; }
+            .sky-light img { max-width: 94vw; max-height: 94vh; border-radius: 4px; }
+            .band-list { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+            .band-chip { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px 2px 2px; border-radius: 14px;
+                border: 1px solid var(--band); color: #334155; font-size: 0.92em; white-space: nowrap; }
+            .band-chip b { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px;
+                border-radius: 50%; background: var(--band); color: #fff; font-weight: 700;
+                font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; font-size: 13px; line-height: 1; }
+            /* anc-color-css:end */
             /* anc-depth-css:start */
             .card-depth {   /* = .card-spectrum of the Color Image card (tools/ancillary_color.py) */
                 border-left: 6px solid transparent;
@@ -164,40 +198,6 @@
                 .cmp-table td:not(:first-child)::before { content: attr(data-label) ": "; font-weight: 600; color: #718096; }
             }
             /* anc-depth-css:end */
-            /* anc-color-css:start */
-            .card-spectrum {
-                border-left: 6px solid transparent;
-                background: linear-gradient(to bottom, #7c3aed, #2563eb, #10b981, #f59e0b, #dc2626) border-box left top / 6px 100% no-repeat,
-                            linear-gradient(135deg, rgba(71, 85, 105, 0.05) 0%, #ffffff 100%) padding-box;
-            }
-            .card-spectrum .dataset-header h2 { color: #334155; }
-            .card-spectrum .dataset-header { border-bottom-color: rgba(71, 85, 105, 0.2); }
-            .sky-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; margin: 10px 0 18px 0; }
-            @media (max-width: 768px) { .sky-pair { grid-template-columns: 1fr; } }
-            .sky-trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin: 10px 0 18px 0; }
-            @media (max-width: 900px) { .sky-trio { grid-template-columns: 1fr 1fr; } }
-            @media (max-width: 600px) { .sky-trio { grid-template-columns: 1fr; } }
-            .sky-fig { margin: 0; }
-            .sky-zoom { display: block; border: none; cursor: zoom-in; }
-            .sky-frame { position: relative; display: block; line-height: 0; border-radius: 6px; overflow: hidden; background: #000; }
-            .sky-frame img { display: block; width: 100%; height: auto; border-radius: 0 !important; }
-            .sky-scale { position: absolute; left: 4%; bottom: 5%; height: 2px; background: #fff; }
-            .sky-scale span { position: absolute; left: 0; right: 0; bottom: 6px; text-align: center; color: #fff;
-                font-size: 12px; line-height: 1; font-weight: 600; text-shadow: 0 0 3px #000; white-space: nowrap; }
-            .sky-compass { position: absolute; right: 3%; bottom: 3%; width: 44px; height: 44px; overflow: visible; }
-            .sky-compass text { fill: #fff; font-size: 10px; font-weight: 700; font-family: sans-serif; }
-            .sky-box { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
-                border: 1px dashed rgba(255, 255, 255, 0.8); }
-            .sky-light { position: fixed; inset: 0; z-index: 10000; background: rgba(0, 0, 0, 0.9);
-                display: flex; align-items: center; justify-content: center; cursor: zoom-out; }
-            .sky-light img { max-width: 94vw; max-height: 94vh; border-radius: 4px; }
-            .band-list { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-            .band-chip { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px 2px 2px; border-radius: 14px;
-                border: 1px solid var(--band); color: #334155; font-size: 0.92em; white-space: nowrap; }
-            .band-chip b { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px;
-                border-radius: 50%; background: var(--band); color: #fff; font-weight: 700;
-                font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; font-size: 13px; line-height: 1; }
-            /* anc-color-css:end */
             /* anc-extra-css:start */
             .card-blue {
                 border-left: 6px solid #5e86f7;
@@ -299,6 +299,103 @@
                 .prog-title .status-badge { margin-left: 0 !important; }
             }
             /* anc-extra-css:end */
+/* dark-mode:start (tools/dark_mode.py) */
+@media screen and (prefers-color-scheme: dark) {
+.dataset-card { box-shadow: 0 4px 12px rgba(0,0,0,0.04); border-top: 1px solid #2f3e54; border-right: 1px solid #2f3e54; border-bottom: 1px solid #2f3e54; }
+.dataset-header { border-bottom: 2px solid #253247; }
+.card-purple { border-left: 6px solid #8b5cf6; background: linear-gradient(135deg, rgba(139, 92, 246, 0.05) 0%, #172131 100%); }
+.card-purple .dataset-header h2 { color: #b48ef5; }
+.card-purple .dataset-header { border-bottom-color: rgba(139, 92, 246, 0.2); }
+.card-purple .button { background-color: #8b5cf6 !important; color: #ffffff !important; }
+.card-purple .button:hover { background-color: #7c3aed !important; }
+.card-orange { border-left: 6px solid #f59e0b; background: linear-gradient(135deg, rgba(245, 158, 11, 0.05) 0%, #172131 100%); }
+.card-orange .dataset-header h2 { color: #ec840c; }
+.card-orange .dataset-header { border-bottom-color: rgba(245, 158, 11, 0.2); }
+.card-orange .button { background-color: #f59e0b !important; color: #ffffff !important; }
+.card-orange .button:hover { background-color: #d97706 !important; }
+.meta-item { background: rgba(23, 33, 49, 0.85); border: 1px solid #2f3e54; }
+.meta-label { color: #aebccd; }
+figcaption { color: #9fb0c5; }
+.card-spectrum { background: linear-gradient(to bottom, #7c3aed, #2563eb, #10b981, #f59e0b, #dc2626) border-box left top / 6px 100% no-repeat, linear-gradient(135deg, rgba(71, 85, 105, 0.05) 0%, #172131 100%) padding-box; }
+.card-spectrum .dataset-header h2 { color: #cbd5e1; }
+.card-spectrum .dataset-header { border-bottom-color: rgba(71, 85, 105, 0.2); }
+.sky-frame { background: #000; }
+.sky-scale { background: #172131; }
+.sky-scale span { color: #fff; }
+.sky-compass text { fill: #fff; }
+.sky-box { border: 1px dashed #253247; }
+.sky-light { background: rgba(0, 0, 0, 0.9); }
+.band-chip { border: 1px solid var(--band); color: #cbd5e1; }
+.band-chip b { background: var(--band); color: #fff; }
+.card-depth { background: linear-gradient(to bottom, #7c3aed, #2563eb, #10b981, #f59e0b, #dc2626) border-box left top / 6px 100% no-repeat, linear-gradient(135deg, rgba(71, 85, 105, 0.05) 0%, #172131 100%) padding-box; }
+.card-depth .dataset-header h2 { color: #cbd5e1; }
+.card-depth .dataset-header { border-bottom-color: rgba(71, 85, 105, 0.2); }
+.cmp-chip { border: 1px solid var(--band); color: #cbd5e1; }
+.cmp-chip b { background: var(--band); color: #fff; }
+.cmp-table th { color: #cbd5e1; border-bottom: 2px solid rgba(71, 85, 105, 0.25); }
+.cmp-table td { border-bottom: 1px solid #2f3e54; color: #aebccd; }
+.cmp-table td.cmp-key { color: #cbd5e1; }
+.cmp-table small { color: #8b9cb3; }
+.cmp-zp { color: #9fb0c5; }
+.cmp-zp-hdr { color: #e98383; }
+@media (max-width: 768px) { .cmp-table tr { border-bottom: 1px solid #2f3e54; } .cmp-table td:not(:first-child)::before { color: #9fb0c5; } }
+.card-blue { border-left: 6px solid #5e86f7; background: linear-gradient(135deg, rgba(94, 134, 247, 0.05) 0%, #172131 100%); }
+.card-blue .dataset-header h2 { color: #819cea; }
+.card-blue .dataset-header { border-bottom-color: rgba(94, 134, 247, 0.2); }
+.card-blue .button { background-color: #5e86f7 !important; color: #ffffff !important; }
+.card-blue .button:hover { background-color: #4870e0 !important; }
+.card-green { border-left: 6px solid #10b981; background: linear-gradient(135deg, rgba(16, 185, 129, 0.05) 0%, #172131 100%); }
+.card-green .dataset-header h2 { color: #0ab580; }
+.card-green .dataset-header { border-bottom-color: rgba(16, 185, 129, 0.2); }
+.card-green .button { background-color: #10b981 !important; color: #ffffff !important; }
+.card-green .button:hover { background-color: #059669 !important; }
+.card-red { border-left: 6px solid #ef4444; background: linear-gradient(135deg, rgba(239, 68, 68, 0.05) 0%, #172131 100%); }
+.card-red .dataset-header h2 { color: #eb8282; }
+.card-red .dataset-header { border-bottom-color: rgba(239, 68, 68, 0.2); }
+.card-red .button { background-color: #ef4444 !important; color: #ffffff !important; }
+.card-red .button:hover { background-color: #dc2626 !important; }
+.card-indigo { border-left: 6px solid #4338ca; background: linear-gradient(135deg, rgba(67, 56, 202, 0.05) 0%, #172131 100%); }
+.card-indigo .dataset-header h2 { color: #9b96e0; }
+.card-indigo .dataset-header { border-bottom-color: rgba(67, 56, 202, 0.2); }
+.card-indigo .button { background-color: #4338ca !important; color: #ffffff !important; }
+.card-indigo .button:hover { background-color: #3730a3 !important; }
+.card-cyan { border-left: 6px solid #0891b2; background: linear-gradient(135deg, rgba(8, 145, 178, 0.05) 0%, #172131 100%); }
+.card-cyan .dataset-header h2 { color: #15acd6; }
+.card-cyan .dataset-header { border-bottom-color: rgba(8, 145, 178, 0.2); }
+.card-cyan .button { background-color: #0891b2 !important; color: #ffffff !important; }
+.card-cyan .button:hover { background-color: #0e7490 !important; }
+.card-vermilion { border-left: 6px solid #ea580c; background: linear-gradient(135deg, rgba(234, 88, 12, 0.05) 0%, #172131 100%); }
+.card-vermilion .dataset-header h2 { color: #f47c4a; }
+.card-vermilion .dataset-header { border-bottom-color: rgba(234, 88, 12, 0.2); }
+.card-vermilion .button { background-color: #ea580c !important; color: #ffffff !important; }
+.card-vermilion .button:hover { background-color: #c2410c !important; }
+.card-stone { border-left: 6px solid #78716c; background: linear-gradient(135deg, rgba(120, 113, 108, 0.05) 0%, #172131 100%); }
+.card-stone .dataset-header h2 { color: #aebccd; }
+.card-stone .dataset-header { border-bottom-color: rgba(120, 113, 108, 0.2); }
+.card-stone .button { background-color: #78716c !important; color: #ffffff !important; }
+.card-stone .button:hover { background-color: #57534e !important; }
+.card-slate { border-left: 6px solid #475569; background: linear-gradient(135deg, rgba(71, 85, 105, 0.05) 0%, #172131 100%); }
+.card-slate .dataset-header h2 { color: #cbd5e1; }
+.card-slate .dataset-header { border-bottom-color: rgba(71, 85, 105, 0.2); }
+.card-slate .button { background-color: #475569 !important; color: #ffffff !important; }
+.card-slate .button:hover { background-color: #334155 !important; }
+.status-badge.info { background-color: #192f3e; color: #19a7f3; }
+.status-badge.progress { background-color: #3e1919; color: #e98383; }
+.status-badge.credit { background-color: #3e191c; color: #f0799a; border: 1px solid #76323b; }
+.prog-note { color: #aebccd; }
+hr.prog-sep { border-top: 1px solid #2f3e54; }
+.survey-chip { background: rgba(23, 33, 49, 0.85); border: 1px solid #2f3e54; color: inherit; }
+.survey-chip:hover { border-color: #475569; }
+.survey-name { color: #cbd5e1; }
+.survey-bands { color: #9fb0c5; }
+.arch-table th { color: #aebccd; border-bottom: 2px solid rgba(120, 113, 108, 0.25); }
+.arch-table td { border-bottom: 1px solid #2f3e54; color: #aebccd; }
+.arch-table td:first-child { color: #cbd5e1; }
+.arch-link { color: #aebccd; }
+@media (max-width: 768px) { .arch-table tr { border-bottom: 1px solid #2f3e54; } .arch-table td:not(:first-child)::before { color: #9fb0c5; } }
+.band-chip, .cmp-chip { border-color: color-mix(in srgb, var(--band) 55%, #cbd5e1); }
+}
+/* dark-mode:end */
         </style>
     </head>
     <body class="homepage is-preload">
@@ -489,12 +586,13 @@
                                     <thead><tr><th>Band</th><th>PSF FWHM</th><th>90%</th><th>80%</th><th>5&sigma; depth</th><th>Zeropoint</th></tr></thead>
                                     <tbody>
                                         <tr><td><span class="cmp-chip" style="--band:#1d4ed8"><b>u</b>VST-ATLAS</span></td><td data-label="PSF FWHM">1.25&Prime;</td><td data-label="90%" class="cmp-key">21.50 <small>&plusmn; 0.06</small></td><td data-label="80%">21.86</td><td data-label="5&sigma; depth">22.12</td><td data-label="Zeropoint">30.00 <span class="cmp-zp" title="calibrated on ATLAS ER5 stars">measured</span></td></tr>
-                                        <tr><td><span class="cmp-chip" style="--band:#0369a1"><b>g</b>Legacy Surveys DR10</span></td><td data-label="PSF FWHM">1.15&Prime;</td><td data-label="90%" class="cmp-key">24.82 <small>&plusmn; 0.08</small></td><td data-label="80%">24.98</td><td data-label="5&sigma; depth">25.79</td><td data-label="Zeropoint">22.47 <span class="cmp-zp" title="calibrated on LS DR10 stars">measured</span></td></tr>
-                                        <tr><td><span class="cmp-chip" style="--band:#991b1b"><b>z</b>Legacy Surveys DR10</span></td><td data-label="PSF FWHM">0.83&Prime;</td><td data-label="90%" class="cmp-key">22.45 <small>&plusmn; 0.06</small></td><td data-label="80%">22.74</td><td data-label="5&sigma; depth">23.25</td><td data-label="Zeropoint">22.50 <span class="cmp-zp cmp-zp-hdr" title="nominal zeropoint from the image header, not yet calibrated on reference stars">nominal</span></td></tr>
-                                        <tr><td><span class="cmp-chip" style="--band:#a16207"><b>Y</b>VISTA VHS</span></td><td data-label="PSF FWHM">1.17&Prime;</td><td data-label="90%" class="cmp-key">20.53 <small>&plusmn; 0.07</small></td><td data-label="80%">20.66</td><td data-label="5&sigma; depth">20.98</td><td data-label="Zeropoint">29.98 <span class="cmp-zp" title="calibrated on VHS stars">measured</span></td></tr>
-                                        <tr><td><span class="cmp-chip" style="--band:#7c2d12"><b>J</b>VISTA VHS</span></td><td data-label="PSF FWHM">1.07&Prime;</td><td data-label="90%" class="cmp-key">20.67 <small>&plusmn; 0.07</small></td><td data-label="80%">20.81</td><td data-label="5&sigma; depth">21.10</td><td data-label="Zeropoint">29.98 <span class="cmp-zp" title="calibrated on VHS stars">measured</span></td></tr>
-                                        <tr><td><span class="cmp-chip" style="--band:#57534e"><b>H</b>VISTA VHS</span></td><td data-label="PSF FWHM">1.09&Prime;</td><td data-label="90%" class="cmp-key">20.24 <small>&plusmn; 0.02</small></td><td data-label="80%">20.40</td><td data-label="5&sigma; depth">20.66</td><td data-label="Zeropoint">29.99 <span class="cmp-zp" title="calibrated on VHS stars">measured</span></td></tr>
-                                        <tr><td><span class="cmp-chip" style="--band:#1f2937"><b>K<sub>s</sub></b>VISTA VHS</span></td><td data-label="PSF FWHM">0.97&Prime;</td><td data-label="90%" class="cmp-key">20.36 <small>&plusmn; 0.03</small></td><td data-label="80%">20.56</td><td data-label="5&sigma; depth">20.67</td><td data-label="Zeropoint">29.99 <span class="cmp-zp" title="calibrated on VHS stars">measured</span></td></tr>
+                                        <tr><td><span class="cmp-chip" style="--band:#0369a1"><b>g</b>Legacy Surveys DR10</span></td><td data-label="PSF FWHM">1.15&Prime;</td><td data-label="90%" class="cmp-key">24.78 <small>&plusmn; 0.07</small></td><td data-label="80%">24.97</td><td data-label="5&sigma; depth">25.76</td><td data-label="Zeropoint">22.47 <span class="cmp-zp" title="calibrated on LS DR10 stars">measured</span></td></tr>
+                                        <tr><td><span class="cmp-chip" style="--band:#15803d"><b>r</b>Legacy Surveys DR10</span></td><td data-label="PSF FWHM">1.15&Prime;</td><td data-label="90%" class="cmp-key">23.43 <small>&plusmn; 0.23</small></td><td data-label="80%">23.49</td><td data-label="5&sigma; depth">24.28</td><td data-label="Zeropoint">22.50 <span class="cmp-zp cmp-zp-hdr" title="nominal zeropoint from the image header, not yet calibrated on reference stars">nominal</span></td></tr>
+                                        <tr><td><span class="cmp-chip" style="--band:#991b1b"><b>z</b>Legacy Surveys DR10</span></td><td data-label="PSF FWHM">0.83&Prime;</td><td data-label="90%" class="cmp-key">22.49 <small>&plusmn; 0.07</small></td><td data-label="80%">22.69</td><td data-label="5&sigma; depth">23.26</td><td data-label="Zeropoint">22.50 <span class="cmp-zp cmp-zp-hdr" title="nominal zeropoint from the image header, not yet calibrated on reference stars">nominal</span></td></tr>
+                                        <tr><td><span class="cmp-chip" style="--band:#a16207"><b>Y</b>VISTA VHS</span></td><td data-label="PSF FWHM">1.17&Prime;</td><td data-label="90%" class="cmp-key">20.43 <small>&plusmn; 0.07</small></td><td data-label="80%">20.63</td><td data-label="5&sigma; depth">20.99</td><td data-label="Zeropoint">29.98 <span class="cmp-zp" title="calibrated on VHS stars">measured</span></td></tr>
+                                        <tr><td><span class="cmp-chip" style="--band:#7c2d12"><b>J</b>VISTA VHS</span></td><td data-label="PSF FWHM">1.07&Prime;</td><td data-label="90%" class="cmp-key">20.57 <small>&plusmn; 0.09</small></td><td data-label="80%">20.85</td><td data-label="5&sigma; depth">21.09</td><td data-label="Zeropoint">29.98 <span class="cmp-zp" title="calibrated on VHS stars">measured</span></td></tr>
+                                        <tr><td><span class="cmp-chip" style="--band:#57534e"><b>H</b>VISTA VHS</span></td><td data-label="PSF FWHM">1.09&Prime;</td><td data-label="90%" class="cmp-key">20.32 <small>&plusmn; 0.05</small></td><td data-label="80%">20.45</td><td data-label="5&sigma; depth">20.64</td><td data-label="Zeropoint">29.99 <span class="cmp-zp" title="calibrated on VHS stars">measured</span></td></tr>
+                                        <tr><td><span class="cmp-chip" style="--band:#1f2937"><b>K<sub>s</sub></b>VISTA VHS</span></td><td data-label="PSF FWHM">0.97&Prime;</td><td data-label="90%" class="cmp-key">20.39 <small>&plusmn; 0.02</small></td><td data-label="80%">20.57</td><td data-label="5&sigma; depth">20.68</td><td data-label="Zeropoint">29.99 <span class="cmp-zp" title="calibrated on VHS stars">measured</span></td></tr>
                                     </tbody>
                                 </table>
                             </div>

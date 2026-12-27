@@ -106,6 +106,19 @@
                 max-width: 920px;
                 border: none;
             }
+/* dark-mode:start (tools/dark_mode.py) */
+@media screen and (prefers-color-scheme: dark) {
+.academic-header .badge { background-color: #19293e; color: #799ff3; border: 1px solid #324f76; }
+.academic-header h3 { color: #e6ecf4; }
+.academic-header h3 a { color: #799ff3; }
+.academic-header h3 a:hover { color: #819eee; }
+.figure-card { background: #172131; border: 1px solid #2f3e54; box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.04); }
+.figure-card:hover { border-color: #2f3e54; box-shadow: 0 8px 25px -4px rgba(0, 0, 0, 0.07); }
+.figure-card figcaption { color: #aebccd; border-top: 1px solid #253247; }
+.figure-card figcaption strong { color: #e6ecf4; }
+.section-divider { background: #26344a; }
+}
+/* dark-mode:end */
         </style>
     </head>
     <body class="homepage is-preload">

@@ -2665,3 +2665,19 @@ input, select, textarea {
 		#footer .row { flex-direction: column; align-items: center; gap: 1.2em; }
 		#footer .row > [class*="col-"] { flex: none; width: 100% !important; }
 	}
+/* dark-mode:start (tools/dark_mode.py) */
+@media screen and (prefers-color-scheme: dark) {
+	:root { color-scheme: dark; }
+	#main-wrapper, .wrapper.style1, .wrapper.style3 { background: #0e1520; text-shadow: none; }
+	body, input, select, textarea { color: #aebccd; }
+	h1, h2, h3, h4, h5, h6, b, strong, form label, header p strong { color: #e6ecf4; }
+	.date, header p, dl.contact dt { color: #9fb0c5; }
+	hr, header.major, header.major:after, table.default tr, ul.menu li, ul.divided li, .venue { border-color: #2f3e54; }
+	blockquote { border-left-color: #2f3e54; }
+	form input[type="text"], form input[type="email"], form input[type="password"], form select, form textarea {
+		border-color: #2f3e54; background-color: #1d293b;
+	}
+	.hero-title { color: #e6ecf4; }
+	.hero-title .accent-text { color: #5cc0f5; }
+}
+/* dark-mode:end */

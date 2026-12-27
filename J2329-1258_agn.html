@@ -100,6 +100,47 @@
         .cols-control { display: none; }
         .agn-page .agn-toolbar input[type="search"] { width: 100%; }
       }
+/* dark-mode:start (tools/dark_mode.py) */
+@media screen and (prefers-color-scheme: dark) {
+.agn-page { color: #cbd5e1; }
+.agn-header .badge { background: #19293e; color: #799ff3; border: 1px solid #324f76; }
+.agn-header h3 { color: #e6ecf4; }
+.agn-page .agn-header .subtitle { color: #9fb0c5; }
+.agn-toolbar { background: #172131; border: 1px solid #2f3e54; box-shadow: 0 4px 20px -2px rgba(0,0,0,0.04); }
+.agn-page .agn-toolbar input[type="search"] { border: 1px solid #2f3e54; color: #e6ecf4; background: #172131; }
+.agn-page .agn-toolbar label { color: #9fb0c5; }
+.agn-page .agn-toolbar select { border: 1px solid #2f3e54; color: #e6ecf4; background: #172131; }
+.agn-count { color: #9fb0c5; }
+.segmented { background: #223045; }
+.agn-page .segmented button { background: none; color: #9fb0c5 !important; }
+.agn-page .segmented button[aria-pressed="true"] { background: #172131; color: #e6ecf4 !important; box-shadow: 0 1px 2px rgba(0,0,0,0.08); }
+.agn-card { background: #172131; border: 1px solid #2f3e54; box-shadow: 0 4px 20px -2px rgba(0,0,0,0.04); }
+.agn-card:hover { border-color: #2f3e54; box-shadow: 0 8px 25px -4px rgba(0,0,0,0.07); }
+.card-title { color: #e6ecf4; }
+.card-id { color: #8b9cb3; }
+.agn-page .expand { background: #1d293b; border: 1px solid #2f3e54; color: #9fb0c5 !important; }
+.agn-page .expand:hover { color: #799ff3 !important; border-color: #325076; background: #19293e; }
+.stat { background: #1d293b; border: 1px solid #253247; color: #9fb0c5; }
+.stat b { color: #e6ecf4; }
+.agn-empty { color: #8b9cb3; background: #172131; border: 1px dashed #2f3e54; }
+.agn-note { color: #8b9cb3; }
+.agn-modal { background: rgba(15,23,42,0.75); }
+.agn-modal .panel { background: #172131; }
+.agn-page .agn-modal .close { background: none; color: #9fb0c5 !important; }
+.js-plotly-plot .main-svg { background: transparent !important; }
+.js-plotly-plot .cartesianlayer .bg, .js-plotly-plot .bglayer .bg { fill: #131c2a !important; }
+.js-plotly-plot .legend .bg { fill: #172131 !important; fill-opacity: 0.8 !important; }
+.js-plotly-plot .xgrid, .js-plotly-plot .ygrid { stroke: #26344a !important; }
+.js-plotly-plot .zl { stroke: #3a4b64 !important; }
+.js-plotly-plot .xlines-above, .js-plotly-plot .ylines-above, .js-plotly-plot .xtick path, .js-plotly-plot .ytick path,
+.js-plotly-plot path.xtick, .js-plotly-plot path.ytick { stroke: #5b6d86 !important; }
+.js-plotly-plot .xtick text, .js-plotly-plot .ytick text, .js-plotly-plot .g-xtitle text, .js-plotly-plot .g-ytitle text,
+.js-plotly-plot .legendtext, .js-plotly-plot .annotation-text { fill: #aebccd !important; }
+.js-plotly-plot .modebar { background: transparent !important; }
+.js-plotly-plot .modebar-group { background: transparent !important; }
+.js-plotly-plot .modebar-btn .icon path { fill: #8b9cb3 !important; }
+}
+/* dark-mode:end */
     </style>
   </head>
   <body class="homepage is-preload">
