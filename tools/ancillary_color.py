@@ -49,6 +49,11 @@ TARGETS = {  # target: cube relative to ANCILLARY_DATA, bands shown {band: image
     'J0722-3901': dict(galaxy=True, cube='J0722-3901/color/J0722-3901_griz_cube.fits',
                        bands={'g': 'DELVE DR3', 'r': VST, 'i': 'DELVE DR3', 'z': 'DELVE DR3'},
                        ),
+    # J1011 (27 Dec 2026): no deep VST r stack yet, so r is the Legacy Surveys one (make_color_images.py --rstack LS);
+    #   switch cube and r to the VST when the deep stack exists.
+    'J1011-0505': dict(galaxy=True, cube='DESI_J1011-0505/color/DESI_J1011-0505_ugrz_LSr_cube.fits',
+                       bands={'u': 'VST-ATLAS', 'g': LS, 'r': LS, 'z': LS},
+                       note='No i: the Legacy Surveys have no i band here. r is from the Legacy Surveys until the deep VST stack is ready.'),
     'J1029+2623': dict(cube='SDSS_J1029+2623/color/SDSS_J1029+2623_ugriz_cube.fits', zoom=640,
                        bands={'u': 'SDSS', 'g': LS, 'r': VST, 'i': LS, 'z': LS}),
     'J1330+1810': dict(galaxy=True, cube='SDSS_J1330+1810/color/SDSS_J1330+1810_ugriz_cube.fits',
@@ -166,6 +171,7 @@ def make_images(t, data_dir, site_dir, zoom_size=None):
         if px and px != n:
             im = im.resize((px, px), Image.LANCZOS)
         out = os.path.join(site_dir, 'images', f'{t}_VST', stem + '.jpg')
+        os.makedirs(os.path.dirname(out), exist_ok=True)
         im.save(out, quality=QUALITY, optimize=True, progressive=True)
         info['views'].append((stem, im.width))
         print(f'  {out}  {im.width} px  {os.path.getsize(out)//1024} KB')

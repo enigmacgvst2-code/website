@@ -314,7 +314,7 @@ BANDS = {
  'J0542-2125': [('des', 'g r i z Y'), ('ls', 'g r i z'), ('ps1', 'g r i z y'), ('smss', 'u v g r i z'),
                 ('vhsraw', 'J K<sub>s</sub> &ndash; raw frames (Dec 2018), not in the public releases'), ('gaia', 'G, BP, RP')],
  'J0722-3901': [('delve', 'g r i z'), ('smss', 'v g r i z'), ('vhs', 'J K<sub>s</sub>'), ('gaia', 'G, BP, RP')],
- 'J1011-0505': [('ls', 'g r i z'), ('ps1', 'g r i z y'), ('smss', 'u v g r i z'), ('atlas', 'u g r i z'),
+ 'J1011-0505': [('ls', 'g r z'), ('ps1', 'g r i z y'), ('smss', 'u v g r i z'), ('atlas', 'u g r i z'),
                 ('vhs', 'Y J H K<sub>s</sub>'), ('gaia', 'G, BP, RP')],   # ATLAS/VHS: ESO tiles covering it (20 Dec 2026)
  'J1029+2623': [('ls', 'g r i z'), ('ps1', 'g r i z y'), ('sdss', 'u g r i z'), ('uhs', 'J H K'), ('gaia', 'G, BP, RP')],
  'J1330+1810': [('ls', 'g r i z'), ('ps1', 'g r i z y'), ('sdss', 'u g r i z'), ('uhs', 'J H K'), ('gaia', 'G, BP, RP')],
